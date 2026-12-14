@@ -113,72 +113,76 @@ $('saveSchedule').onclick=()=>{let anchor=$('scheduleAnchor').value,start=$('sch
 $('disableSchedule').onclick=()=>{schedule=null;localStorage.removeItem('pd_schedule');loadScheduleForm();toast('ГРАФИК ОТКЛЮЧЁН')};
 const originalPage=page;page=function(p){originalPage(p);if(p==='settings')loadScheduleForm()};
 
-// PHONE INTEL — permissive input normalization + user-initiated searches of public indexes.
-let phoneParsed=null;
-$('phoneAnalyze').onclick=async()=>{
- const raw=$('phoneInput').value.trim();
- const out=$('phoneResult'),sources=$('phoneSources');
- sources.replaceChildren();phoneParsed=null;
- if(!raw){out.textContent='ВВЕДИ НОМЕР ТЕЛЕФОНА';return;}
- // Accept common human formats: +7..., 8..., 007..., (___) ___-__-__,
- // spaces, dots, slashes, extensions, tel: prefix and surrounding text.
- const cleaned=raw.replace(/^tel:/i,'').trim();
- const extMatch=cleaned.match(/(?:доб.?|ext\.?|x|#)\s*(\d+)\s*$/i);
- const extension=extMatch?extMatch[1]:'';
- const main=extMatch?cleaned.slice(0,extMatch.index):cleaned;
- const digits=main.replace(/\D/g,'');
- if(digits.length<7||digits.length>15){out.textContent='НЕ УДАЛОСЬ ВЫДЕЛИТЬ НОМЕР: нужно от 7 до 15 цифр. Можно вставить номер с пробелами, скобками, дефисами или подписью.';return;}
- let international=digits;
- if(/^00/.test(main.replace(/\D/g,''))) international=digits.slice(2);
- else if(/^\+/.test(main.trim())) international=digits;
- else if(digits.startsWith('8')&&digits.length===11) international='7'+digits.slice(1);
- else if(digits.startsWith('0')&&digits.length>10) international=digits.replace(/^0+/,'');
- let e164Guess='+'+international;
- let display=raw;
- let parsedInfo=null;
- out.textContent='ОБРАБОТКА НОМЕРА И ПОДГОТОВКА ПОИСКА…';
- // Parsing metadata is optional: public-source searches must still work if the
- // CDN/library is blocked or the number is not recognized by numbering metadata.
- try{
-  const lib=await import('https://esm.sh/libphonenumber-js@1.11.20/max');
-  let parsed=null;
-  if(/^\+/.test(main.trim())||/^00/.test(digits)|| (digits.startsWith('8')&&digits.length===11)) {
-   parsed=lib.parsePhoneNumberFromString(e164Guess,{extract:false});
-  } else {
-   parsed=lib.parsePhoneNumberFromString(main,{defaultCountry:'RU',extract:true});
-  }
-  if(parsed){
-   e164Guess=parsed.number||e164Guess;
-   display=parsed.formatInternational?parsed.formatInternational():e164Guess;
-   parsedInfo='\nСТРАНА: '+(parsed.country||'не определена')+
-    '\nКОД СТРАНЫ: +'+(parsed.countryCallingCode||'не определён')+
-    '\nТИП НОМЕРА: '+(parsed.getType?.()||'не определён')+
-    '\nПРОВЕРКА ДИАПАЗОНА: '+(parsed.isValid?.()?'соответствует метаданным':parsed.isPossible?.()?'возможный формат, диапазон не подтверждён':'не подтверждён');
-  }
- }catch(err){parsedInfo='\nМЕТАДАННЫЕ: библиотека не загрузилась; поиск по цифрам всё равно подготовлен.';}
- phoneParsed=e164Guess;
- const variants=[...new Set([e164Guess,'+'+digits,digits,raw].map(x=>x.trim()).filter(Boolean))];
- const exact=variants.map(x=>'"'+x+'"').join(' OR ');
- const spamTerms='(spam OR scam OR fraud OR robocall OR telemarketing OR мошенники OR мошенник OR спам OR обзвон OR развод OR аферисты OR нежелательный звонок)';
- const query=encodeURIComponent(exact);
- const spamQuery=encodeURIComponent('('+exact+') '+spamTerms);
- const businessQuery=encodeURIComponent('('+exact+') (контакты OR телефон OR contact OR phone)');
- const links=[
-  ['Google · точные совпадения','https://www.google.com/search?q='+query],
-  ['Яндекс · точные совпадения','https://yandex.ru/search/?text='+query],
-  ['Bing · точные совпадения','https://www.bing.com/search?q='+query],
-  ['DuckDuckGo · точные совпадения','https://duckduckgo.com/?q='+query],
-  ['Brave Search · точные совпадения','https://search.brave.com/search?q='+query],
-  ['Google · жалобы / спам / мошенничество','https://www.google.com/search?q='+spamQuery],
-  ['Яндекс · жалобы / спам / мошенничество','https://yandex.ru/search/?text='+spamQuery],
-  ['DuckDuckGo · жалобы / спам / мошенничество','https://duckduckgo.com/?q='+spamQuery],
-  ['Google · публичные контакты организаций','https://www.google.com/search?q='+businessQuery],
-  ['Яндекс · публичные контакты организаций','https://yandex.ru/search/?text='+businessQuery],
-  ['Google · страницы и форумы','https://www.google.com/search?q='+encodeURIComponent(exact+' (forum OR отзывы OR review OR кто звонил)')]
- ];
- links.forEach(([label,url])=>{const a=document.createElement('a');a.className='secondary';a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label;sources.append(a)});
- out.textContent='ВВОД: '+raw+'\nНОМЕР ДЛЯ ПОИСКА: '+e164Guess+'\nФОРМАТ: '+display+(extension?'\nДОБАВОЧНЫЙ НОМЕР: '+extension:'')+(parsedInfo||'\nМЕТАДАННЫЕ: не удалось определить страну и тип нумерации.')+'\n\nПОИСК ГОТОВ: сформированы запросы в нескольких публичных поисковых системах. Открой нужные ссылки — сайты выполняют поиск самостоятельно.\n\nОГРАНИЧЕНИЕ: это не автоматический доступ ко всему интернету и не поиск по закрытым/слитым базам. Поисковики индексируют разные страницы, поэтому отсутствие результатов ничего не доказывает. Модуль не устанавливает личность частного лица.';
+// PHONE INTEL v2 — synchronous, dependency-free normalization and public search links.
+const PHONE_COUNTRIES = {
+ '1':'США / Канада и NANP','7':'Россия / Казахстан','20':'Египет','27':'ЮАР','30':'Греция','31':'Нидерланды','32':'Бельгия','33':'Франция','34':'Испания','36':'Венгрия','39':'Италия','40':'Румыния','41':'Швейцария','43':'Австрия','44':'Великобритания','45':'Дания','46':'Швеция','47':'Норвегия','48':'Польша','49':'Германия','51':'Перу','52':'Мексика','53':'Куба','54':'Аргентина','55':'Бразилия','56':'Чили','57':'Колумбия','58':'Венесуэла','60':'Малайзия','61':'Австралия','62':'Индонезия','63':'Филиппины','64':'Новая Зеландия','65':'Сингапур','66':'Таиланд','81':'Япония','82':'Южная Корея','84':'Вьетнам','86':'Китай','90':'Турция','91':'Индия','92':'Пакистан','93':'Афганистан','94':'Шри-Ланка','95':'Мьянма','98':'Иран','212':'Марокко','213':'Алжир','216':'Тунис','218':'Ливия','351':'Португалия','352':'Люксембург','353':'Ирландия','354':'Исландия','358':'Финляндия','380':'Украина','420':'Чехия','421':'Словакия','852':'Гонконг','853':'Макао','855':'Камбоджа','856':'Лаос','880':'Бангладеш','886':'Тайвань','971':'ОАЭ','972':'Израиль','973':'Бахрейн','974':'Катар','975':'Бутан','976':'Монголия','977':'Непал','992':'Таджикистан','993':'Туркменистан','994':'Азербайджан','995':'Грузия','996':'Кыргызстан','998':'Узбекистан'
 };
+function normalizePhoneInput(value){
+ const raw=String(value||'').trim();
+ if(!raw) return {error:'ВВЕДИ НОМЕР ТЕЛЕФОНА'};
+ let text=raw.replace(/^tel:\s*/i,'').trim();
+ let extension='';
+ const ext=text.match(/(?:доб(?:авочный)?\.?|ext\.?|extension|x|#)\s*(\d+)\s*$/i);
+ if(ext){extension=ext[1];text=text.slice(0,ext.index).trim();}
+ if(!/^[+0-9\s().\-\/]+$/.test(text)) return {error:'В НОМЕРЕ ЕСТЬ НЕПОДДЕРЖИВАЕМЫЕ СИМВОЛЫ. Оставь цифры, +, пробелы, скобки или дефисы.'};
+ const plusCount=(text.match(/\+/g)||[]).length;
+ if(plusCount>1 || (plusCount===1 && !/^\s*\+/.test(text))) return {error:'ЗНАК + МОЖЕТ БЫТЬ ТОЛЬКО ОДИН И ТОЛЬКО В НАЧАЛЕ НОМЕРА.'};
+ let digits=text.replace(/\D/g,'');
+ if(digits.startsWith('00')&&!text.trim().startsWith('+')) digits=digits.slice(2);
+ else if(!text.trim().startsWith('+')){
+  if(digits.length===11&&digits.startsWith('8')) digits='7'+digits.slice(1);
+  else if(digits.length===10) digits='7'+digits;
+ }
+ if(digits.length<7||digits.length>15) return {error:'ДЛИНА НОМЕРА ДОЛЖНА БЫТЬ ОТ 7 ДО 15 ЦИФР. Для местного номера без кода страны поддерживается только формат России.'};
+ const e164='+'+digits;
+ let callingCode='';
+ for(let n=1;n<=3;n++){const candidate=digits.slice(0,n);if(PHONE_COUNTRIES[candidate])callingCode=candidate;}
+ if(!callingCode) return {error:'КОД СТРАНЫ НЕ РАСПОЗНАН. Добавь международный код, например +7, +44 или +1.'};
+ const national=digits.slice(callingCode.length);
+ if(national.length<4) return {error:'ПОСЛЕ КОДА СТРАНЫ СЛИШКОМ МАЛО ЦИФР.'};
+ return {raw,e164,digits,callingCode,country:PHONE_COUNTRIES[callingCode],national,extension,display:e164.replace(/(\d{1,3})(?=(?:\d{3})+(?!\d))/g,'$1 ')};
+}
+function phoneSearchLinks(p){
+ const exact='"'+p.e164+'"';
+ const plain='"'+p.digits+'"';
+ const spam='(спам OR мошенники OR мошенник OR развод OR обзвон OR нежелательный звонок OR spam OR scam OR fraud OR robocall)';
+ const urls=[
+  ['Google · точный номер', 'https://www.google.com/search?q='+encodeURIComponent(exact)],
+  ['Яндекс · точный номер','https://yandex.ru/search/?text='+encodeURIComponent(exact)],
+  ['Bing · точный номер','https://www.bing.com/search?q='+encodeURIComponent(exact)],
+  ['DuckDuckGo · точный номер','https://duckduckgo.com/?q='+encodeURIComponent(exact)],
+  ['Google · жалобы и мошенничество','https://www.google.com/search?q='+encodeURIComponent('('+exact+' OR '+plain+') '+spam)],
+  ['Яндекс · жалобы и мошенничество','https://yandex.ru/search/?text='+encodeURIComponent('('+exact+' OR '+plain+') '+spam)],
+  ['Google · публичные страницы организаций','https://www.google.com/search?q='+encodeURIComponent('('+exact+' OR '+plain+') (контакты OR телефон OR contact)')],
+  ['Google · отзывы и «кто звонил»','https://www.google.com/search?q='+encodeURIComponent('('+exact+' OR '+plain+') (отзывы OR форум OR review OR "кто звонил")')]
+ ];
+ return urls;
+}
+function runPhoneIntel(){
+ const raw=$('phoneInput').value;
+ const out=$('phoneResult'),sources=$('phoneSources');
+ sources.replaceChildren();
+ const p=normalizePhoneInput(raw);
+ if(p.error){out.textContent=p.error;return;}
+ const links=phoneSearchLinks(p);
+ links.forEach(([label,url])=>{
+  const a=document.createElement('a');
+  a.className='secondary';a.href=url;a.target='_blank';a.rel='noopener noreferrer';
+  a.textContent='↗ '+label;a.style.display='inline-flex';a.style.alignItems='center';a.style.textDecoration='none';
+  sources.append(a);
+ });
+ out.textContent=
+  'СТАТУС: ФОРМАТ ОБРАБОТАН\n'+
+  'НОМЕР ДЛЯ ПОИСКА: '+p.e164+'\n'+
+  'КОД СТРАНЫ: +'+p.callingCode+' · '+p.country+'\n'+
+  'НАЦИОНАЛЬНАЯ ЧАСТЬ: '+p.national+'\n'+
+  'ТИП НОМЕРА / ОПЕРАТОР: не определяется этим модулем'+
+  (p.extension?'\nДОБАВОЧНЫЙ НОМЕР: '+p.extension:'')+
+  '\n\nГОТОВО: '+links.length+' ссылок на публичный поиск. Открой нужную — поиск выполняется самим сайтом.\n\nВАЖНО: наличие номера в результатах не подтверждает личность звонящего. Номер может быть подменён; отсутствие результатов не доказывает безопасность. Модуль не ищет частных лиц, адреса, скрытые аккаунты или утёкшие базы.';
+}
+$('phoneAnalyze').onclick=runPhoneIntel;
+$('phoneInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();runPhoneIntel();}});
+$('phoneInput').addEventListener('input',()=>{$('phoneResult').textContent='НОВЫЙ ВВОД · НАЖМИ «АНАЛИЗИРОВАТЬ НОМЕР»';$('phoneSources').replaceChildren();});
 
 const ready=init();setInterval(()=>{if($('app').style.display==='block')updateOpsPanel()},1000);
 </script></body></html>
