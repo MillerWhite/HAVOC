@@ -145,7 +145,7 @@ $('phoneAnalyze').onclick=async()=>{
    ['Поиск жалоб и спама','https://duckduckgo.com/?q='+encodeURIComponent('"'+parsed.number+'" (spam OR scam OR fraud OR мошенники OR спам)')],
    ['Поиск публичных контактов организаций','https://duckduckgo.com/?q='+encodeURIComponent('"'+parsed.number+'" (contact OR контакты OR телефон)')]
   ];
-  if(parsed.country==='US'||parsed.country==='CA')links.push(['DamnWhoIsIt · публичные жалобы (США/Канада)','https://damnwhoisit.com/number/'+encodeURIComponent(parsed.number)]);
+  if(parsed.country==='US'||parsed.country==='CA')links.push(['DamnWhoIsIt · публичные жалобы (США/Канада)','https://damnwhoisit.com/api/v1/number/'+encodeURIComponent(parsed.number)]);
   links.forEach(([label,url])=>{const a=document.createElement('a');a.className='secondary';a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label;sources.append(a)});
  }catch(e){out.textContent='НЕ УДАЛОСЬ ЗАГРУЗИТЬ БЕСПЛАТНУЮ БИБЛИОТЕКУ ПРОВЕРКИ. Проверь подключение к интернету и повтори попытку.';}
 };
