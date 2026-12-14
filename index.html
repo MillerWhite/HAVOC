@@ -153,7 +153,7 @@ function addPhoneFact(parent,label,value,sub=''){
 }
 function runPhoneIntel(){
  const p=normalizePhoneInput($('phoneInput').value),out=$('phoneResult'),facts=$('phoneFacts'),sources=$('phoneSources');
- out.replaceChildren();facts.replaceChildren();sources.replaceChildren();
+ out.replaceChildren();facts.replaceChildren();facts.style.display='flex';facts.style.flexWrap='wrap';facts.style.alignItems='stretch';sources.style.display='flex';sources.style.flexWrap='wrap';sources.style.alignItems='center';
  if(p.error){const e=document.createElement('div');e.className='schedule-status';e.textContent=p.error;out.append(e);facts.textContent='Анализ не выполнен.';return;}
  const ok=document.createElement('div');ok.className='schedule-status';ok.textContent='АНАЛИЗ ЗАВЕРШЁН · '+p.e164;out.append(ok);
  addPhoneFact(facts,'COUNTRY / КОД','+'+p.callingCode+' · '+p.country,'Определено по международному коду страны.');
