@@ -120,7 +120,7 @@ $('phoneAnalyze').onclick=async()=>{
  const out=$('phoneResult'),sources=$('phoneSources');
  sources.replaceChildren();phoneParsed=null;
  if(!raw){out.textContent='ВВЕДИ НОМЕР С КОДОМ СТРАНЫ';return;}
- if(!/^\\+?[0-9().\\s-]{7,25}$/.test(raw)){out.textContent='НЕКОРРЕКТНЫЙ ВВОД. Используй цифры, пробелы и международный код.';return;}
+ if(!/^\+?[0-9().\s-]{7,25}$/.test(raw)){out.textContent='НЕКОРРЕКТНЫЙ ВВОД. Используй цифры, пробелы и международный код.';return;}
  out.textContent='АНАЛИЗ МЕТАДАННЫХ…';
  try{
   const lib=await import('https://esm.sh/libphonenumber-js@1.11.20/max');
@@ -137,7 +137,7 @@ $('phoneAnalyze').onclick=async()=>{
    '',
    'ВАЖНО: это проверка плана нумерации, а не проверка активности или владельца номера.'
   ];
-  out.textContent=details.join('\\n');
+  out.textContent=details.join('\n');
   const q=encodeURIComponent('"'+parsed.number+'"');
   const links=[
    ['DuckDuckGo · публичные упоминания','https://duckduckgo.com/?q='+q],
