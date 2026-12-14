@@ -59,7 +59,7 @@ main{padding-top:38px}
 <section id="page-notes" class="hidden"><div class="eyebrow">МЫСЛИ И ИДЕИ</div><h2 class="heading">Заметки</h2><div class="panel"><h3>НОВАЯ ЗАМЕТКА</h3><form id="noteForm" class="formgrid"><div class="wide"><label class="label">ЗАГОЛОВОК</label><input class="field" id="noteTitle" required maxlength="100"></div><div class="wide"><label class="label">ТЕКСТ</label><textarea class="field" id="noteBody" required></textarea></div><div class="wide"><button class="primary">СОХРАНИТЬ ЗАМЕТКУ</button></div></form></div><div class="panel"><h3>СОХРАНЁННОЕ</h3><div id="notesList"></div></div></section>
 <section id="page-stats" class="hidden"><div class="eyebrow">ЛИЧНАЯ ДИНАМИКА</div><h2 class="heading">Статистика</h2><div class="stats"><div class="stat"><span>ЗАПИСЕЙ ЗА 7 ДНЕЙ</span><b id="week">0</b></div><div class="stat"><span>ЗАПИСЕЙ ЗА 30 ДНЕЙ</span><b id="month30">0</b></div><div class="stat"><span>ЗАМЕТОК</span><b id="notesStat">0</b></div></div><div class="panel"><h3>АКТИВНОСТЬ ПО ДНЯМ</h3><div id="bars" style="height:145px;display:flex;align-items:end;gap:10px"></div></div></section>
 <section id="page-settings" class="hidden"><div class="eyebrow">ЛОКАЛЬНОЕ ХРАНИЛИЩЕ</div><h2 class="heading">Архив и настройки</h2><div class="panel"><h3>УМНЫЙ ГРАФИК СМЕН</h3><p class="desc">Программа использует московское время и сама определяет завершившиеся смены. Настройка работает локально на этом устройстве.</p><div class="formgrid"><div class="wide"><label class="label">ТИП ГРАФИКА</label><select class="field" id="scheduleType"><option value="24x3">Сутки через трое</option><option value="5x2">5/2 — пять рабочих, два выходных</option></select></div><div><label class="label">ПЕРВАЯ СМЕНА ПО ГРАФИКУ</label><input class="field" id="scheduleAnchor" type="date"></div><div><label class="label">НАЧАЛО СМЕНЫ (МСК)</label><input class="field" id="scheduleStart" type="time" value="09:00"></div><div><label class="label">ОКОНЧАНИЕ СМЕНЫ (МСК)</label><input class="field" id="scheduleEnd" type="time" value="09:00"></div></div><p class="hint">Для «сутки через трое» программа повторяет смену каждые 4 дня. Для 5/2 — считает пять рабочих дней подряд и два выходных. Если время окончания меньше или равно времени начала, окончание считается следующим календарным днём.</p><div class="row" style="margin-top:14px"><button class="primary" id="saveSchedule">СОХРАНИТЬ ГРАФИК</button><button class="secondary" id="disableSchedule">ОТКЛЮЧИТЬ</button></div><div class="schedule-status" id="scheduleStatus">График не настроен.</div></div><div class="panel"><h3>РЕЗЕРВНАЯ КОПИЯ</h3><p class="desc">Экспортируй данные в JSON и храни копию в безопасном месте.</p><div class="row"><button class="secondary" id="export">ЭКСПОРТИРОВАТЬ</button><label class="secondary" style="cursor:pointer">ИМПОРТИРОВАТЬ <input id="import" type="file" accept=".json,application/json" hidden></label></div></div><div class="panel"><h3>СМЕНИТЬ PIN</h3><input class="field" id="newPin" type="password" inputmode="numeric" maxlength="12" placeholder="Новый PIN — минимум 4 символа"><button class="secondary" id="changePin" style="margin-top:12px">ОБНОВИТЬ PIN</button></div><div class="panel"><h3 class="danger">ОЧИСТКА ДАННЫХ</h3><p class="desc">Удаление всех записей и заметок необратимо.</p><button class="secondary danger" id="clear">УДАЛИТЬ ВСЁ</button></div><div class="panel"><p class="mono" style="line-height:1.8">PERSONAL DOSSIER · АВТОНОМНЫЙ ЛИЧНЫЙ ДНЕВНИК. Не является официальным ПО Росгвардии и не связан с её информационными системами. PIN — бытовая блокировка интерфейса, не криптографическая защита. Данные хранятся в браузере на этом устройстве. Не сохраняй здесь служебные, персональные или охраняемые сведения.</p></div></section>
-<section id="page-phoneintel" class="hidden"><div class="eyebrow">OPEN SOURCES / PHONE REPUTATION</div><h2 class="heading">PHONE INTEL</h2><p class="desc">Проверка международного номера и публичной репутации. Без аккаунтов, подписок, платных API и пробных периодов.</p><div class="panel"><h3>01 // NUMBER ANALYSIS</h3><label class="label" for="phoneInput">ТЕЛЕФОН В МЕЖДУНАРОДНОМ ФОРМАТЕ</label><input class="field" id="phoneInput" type="tel" autocomplete="off" placeholder="+7 900 000-00-00"><p class="hint">Укажи код страны, например +7, +44 или +1. Номер обрабатывается в браузере; приложение не сохраняет историю проверок.</p><button class="primary" id="phoneAnalyze" style="margin-top:12px">АНАЛИЗИРОВАТЬ НОМЕР</button><div id="phoneResult" class="schedule-status" style="margin-top:16px">ОЖИДАНИЕ ВВОДА</div></div><div class="panel"><h3>02 // PUBLIC SOURCE SEARCH</h3><p class="desc">Ссылки на открытый поиск жалоб, спама и публичных бизнес-упоминаний. Каждый поиск запускается вручную — номер передаётся выбранному поисковому сайту.</p><div id="phoneSources" class="row"><span class="hint">Сначала введи номер и запусти анализ.</span></div></div><div class="panel"><h3>03 // SCOPE & LIMITATIONS</h3><p class="hint">Модуль определяет допустимость формата, страну и предполагаемый тип нумерации по публичным метаданным. Это не подтверждает, что номер активен, кому он принадлежит или кто звонил: Caller ID может подменяться, а перенос номера делает сведения об исходном операторе неточными. Поиск по открытым источникам не гарантирует полноту.</p><p class="hint">Не предназначен для установления личности частного лица, поиска адресов, скрытых аккаунтов, утёкших баз или слежки. Используй только для проверки подозрительных звонков и публичных контактов организаций.</p><div class="mono">ENGINE: LIBPHONENUMBER · CLIENT-SIDE · NO PAID API</div></div></section></main></div></section><div class="backdrop" id="modal"><div class="dialog"><h3 id="modalTitle"></h3><div class="dialogbody" id="modalBody"></div><div class="dialogactions" id="modalActions"></div></div></div><div class="toast" id="toast">СОХРАНЕНО</div>
+<section id="page-phoneintel" class="hidden"><div class="eyebrow">OPEN SOURCES / TELEPHONE INTELLIGENCE</div><h2 class="heading">PHONE INTELLIGENCE</h2><p class="desc">Профиль номера по открытым планам нумерации и публичным источникам. Никаких платных API, аккаунтов или скрытых баз.</p><div class="panel"><h3>01 // TARGET NUMBER</h3><label class="label" for="phoneInput">НОМЕР ТЕЛЕФОНА</label><input class="field" id="phoneInput" type="tel" autocomplete="off" placeholder="+7 900 000-00-00"><p class="hint">Поддерживаются международный формат, российский формат 8 и 10 цифр. Для других стран указывай +код страны.</p><button class="primary" id="phoneAnalyze" style="margin-top:12px">СОБРАТЬ ДОСЬЕ НОМЕРА</button><div id="phoneResult" style="margin-top:16px"><div class="schedule-status">ОЖИДАНИЕ ВВОДА</div></div></div><div class="panel"><h3>02 // NUMBER PROFILE</h3><div id="phoneFacts" class="hint">Результаты анализа появятся здесь.</div></div><div class="panel"><h3>03 // OPEN SOURCE INTELLIGENCE</h3><p class="desc">Ссылки сгруппированы по назначению. Внешние сайты могут получать номер при открытии поискового запроса.</p><div id="phoneSources" class="row"><span class="hint">Сначала собери досье номера.</span></div></div><div class="panel"><h3>04 // DATA RELIABILITY</h3><p class="hint">Страна и тип нумерации определяются по коду и публичному плану нумерации. Для российских номеров реестр может показать оператора, которому выделен диапазон, и территорию выделения. Это не гарантирует текущего оператора: номер можно перенести к другому оператору. Для мобильных номеров город проживания абонента не определяется по номеру.</p><p class="hint">Имя частного владельца, адрес и местоположение человека не являются открытыми данными этого реестра. Модуль не ищет частных лиц, скрытые аккаунты или утёкшие базы. Публичные отзывы и жалобы — пользовательские сообщения, а не подтверждение личности или мошенничества.</p><div class="mono">ENGINE: NUMBERING PLAN + PUBLIC WEB INDEXES · NO PAID API</div></div></section></main></div></section><div class="backdrop" id="modal"><div class="dialog"><h3 id="modalTitle"></h3><div class="dialogbody" id="modalBody"></div><div class="dialogactions" id="modalActions"></div></div></div><div class="toast" id="toast">СОХРАНЕНО</div>
 <script>
 const $=id=>document.getElementById(id);const today=()=>new Date().toISOString().slice(0,10);let entries=[],notes=[],pin=localStorage.getItem('pd_pin')||'';let db,schedule=JSON.parse(localStorage.getItem('pd_schedule')||'null'),pendingShift=null,shiftPromptedThisSession=false;
 function openDB(){return new Promise(resolve=>{if(!indexedDB){resolve(null);return}let r=indexedDB.open('PersonalDossier',1);r.onupgradeneeded=()=>r.result.createObjectStore('state');r.onsuccess=()=>resolve(r.result);r.onerror=()=>resolve(null)})}
@@ -113,76 +113,96 @@ $('saveSchedule').onclick=()=>{let anchor=$('scheduleAnchor').value,start=$('sch
 $('disableSchedule').onclick=()=>{schedule=null;localStorage.removeItem('pd_schedule');loadScheduleForm();toast('ГРАФИК ОТКЛЮЧЁН')};
 const originalPage=page;page=function(p){originalPage(p);if(p==='settings')loadScheduleForm()};
 
-// PHONE INTEL v2 — synchronous, dependency-free normalization and public search links.
+// PHONE INTELLIGENCE — offline parsing plus transparent, user-opened public sources.
 const PHONE_COUNTRIES = {
  '1':'США / Канада и NANP','7':'Россия / Казахстан','20':'Египет','27':'ЮАР','30':'Греция','31':'Нидерланды','32':'Бельгия','33':'Франция','34':'Испания','36':'Венгрия','39':'Италия','40':'Румыния','41':'Швейцария','43':'Австрия','44':'Великобритания','45':'Дания','46':'Швеция','47':'Норвегия','48':'Польша','49':'Германия','51':'Перу','52':'Мексика','53':'Куба','54':'Аргентина','55':'Бразилия','56':'Чили','57':'Колумбия','58':'Венесуэла','60':'Малайзия','61':'Австралия','62':'Индонезия','63':'Филиппины','64':'Новая Зеландия','65':'Сингапур','66':'Таиланд','81':'Япония','82':'Южная Корея','84':'Вьетнам','86':'Китай','90':'Турция','91':'Индия','92':'Пакистан','93':'Афганистан','94':'Шри-Ланка','95':'Мьянма','98':'Иран','212':'Марокко','213':'Алжир','216':'Тунис','218':'Ливия','350':'Гибралтар','351':'Португалия','352':'Люксембург','353':'Ирландия','354':'Исландия','355':'Албания','356':'Мальта','357':'Кипр','358':'Финляндия','359':'Болгария','370':'Литва','371':'Латвия','372':'Эстония','373':'Молдова','374':'Армения','375':'Беларусь','376':'Андорра','377':'Монако','378':'Сан-Марино','380':'Украина','381':'Сербия','382':'Черногория','383':'Косово','385':'Хорватия','386':'Словения','387':'Босния и Герцеговина','389':'Северная Македония','420':'Чехия','421':'Словакия','423':'Лихтенштейн','852':'Гонконг','853':'Макао','855':'Камбоджа','856':'Лаос','880':'Бангладеш','886':'Тайвань','971':'ОАЭ','972':'Израиль','973':'Бахрейн','974':'Катар','975':'Бутан','976':'Монголия','977':'Непал','992':'Таджикистан','993':'Туркменистан','994':'Азербайджан','995':'Грузия','996':'Кыргызстан','998':'Узбекистан'
 };
+const RU_FIXED_AREAS={'495':'Москва','499':'Москва','498':'Московская область','812':'Санкт-Петербург','813':'Ленинградская область','343':'Екатеринбург / Свердловская область','383':'Новосибирск','391':'Красноярск','395':'Иркутск','421':'Хабаровск','423':'Владивосток / Приморский край','342':'Пермь','351':'Челябинск','341':'Ижевск','831':'Нижний Новгород','843':'Казань','846':'Самара','841':'Пенза','861':'Краснодарский край','862':'Сочи / Краснодарский край','863':'Ростовская область','472':'Белгород','473':'Воронеж','474':'Липецк','471':'Курск','482':'Тверь','484':'Калуга','486':'Орёл','487':'Тула','491':'Рязань','492':'Владимир','493':'Иваново','494':'Кострома','485':'Ярославль','817':'Вологда','818':'Архангельск','821':'Сыктывкар','341':'Удмуртия','347':'Уфа','353':'Оренбург','381':'Омск','345':'Тюмень','346':'Ханты-Мансийский АО','349':'Ямало-Ненецкий АО'};
 function normalizePhoneInput(value){
- const raw=String(value||'').trim();
- if(!raw) return {error:'ВВЕДИ НОМЕР ТЕЛЕФОНА'};
- let text=raw.replace(/^tel:\s*/i,'').trim();
- let extension='';
+ const raw=String(value||'').trim();if(!raw)return {error:'ВВЕДИ НОМЕР ТЕЛЕФОНА'};
+ let text=raw.replace(/^tel:\s*/i,'').trim(),extension='';
  const ext=text.match(/(?:доб(?:авочный)?\.?|ext\.?|extension|x|#)\s*(\d+)\s*$/i);
  if(ext){extension=ext[1];text=text.slice(0,ext.index).trim();}
- if(!/^[+0-9\s().\-\/]+$/.test(text)) return {error:'В НОМЕРЕ ЕСТЬ НЕПОДДЕРЖИВАЕМЫЕ СИМВОЛЫ. Оставь цифры, +, пробелы, скобки или дефисы.'};
- const plusCount=(text.match(/\+/g)||[]).length;
- if(plusCount>1 || (plusCount===1 && !/^\s*\+/.test(text))) return {error:'ЗНАК + МОЖЕТ БЫТЬ ТОЛЬКО ОДИН И ТОЛЬКО В НАЧАЛЕ НОМЕРА.'};
+ if(!/^[+0-9\s().\-\/]+$/.test(text))return {error:'НЕДОПУСТИМЫЕ СИМВОЛЫ. Оставь цифры, +, пробелы, скобки и дефисы.'};
+ if((text.match(/\+/g)||[]).length>1||((text.match(/\+/g)||[]).length===1&&!/^\s*\+/.test(text)))return {error:'ЗНАК + ДОПУСТИМ ТОЛЬКО В НАЧАЛЕ НОМЕРА.'};
  let digits=text.replace(/\D/g,'');
- if(digits.startsWith('00')&&!text.trim().startsWith('+')) digits=digits.slice(2);
- else if(!text.trim().startsWith('+')){
-  if(digits.length===11&&digits.startsWith('8')) digits='7'+digits.slice(1);
-  else if(digits.length===10) digits='7'+digits;
- }
- if(digits.length<7||digits.length>15) return {error:'ДЛИНА НОМЕРА ДОЛЖНА БЫТЬ ОТ 7 ДО 15 ЦИФР. Для местного номера без кода страны поддерживается только формат России.'};
- const e164='+'+digits;
- let callingCode='';
- for(let n=1;n<=3;n++){const candidate=digits.slice(0,n);if(PHONE_COUNTRIES[candidate])callingCode=candidate;}
- if(!callingCode) return {error:'КОД СТРАНЫ НЕ РАСПОЗНАН. Добавь международный код, например +7, +44 или +1.'};
- const national=digits.slice(callingCode.length);
- if(national.length<4) return {error:'ПОСЛЕ КОДА СТРАНЫ СЛИШКОМ МАЛО ЦИФР.'};
- return {raw,e164,digits,callingCode,country:PHONE_COUNTRIES[callingCode],national,extension,display:e164.replace(/(\d{1,3})(?=(?:\d{3})+(?!\d))/g,'$1 ')};
+ if(digits.startsWith('00')&&!text.trim().startsWith('+'))digits=digits.slice(2);
+ else if(!text.trim().startsWith('+')){if(digits.length===11&&digits.startsWith('8'))digits='7'+digits.slice(1);else if(digits.length===10)digits='7'+digits;}
+ if(digits.length<7||digits.length>15)return {error:'ТРЕБУЕТСЯ ОТ 7 ДО 15 ЦИФР. Для локального номера без кода страны поддерживается российский формат.'};
+ let cc='';for(let n=1;n<=3;n++){const c=digits.slice(0,n);if(PHONE_COUNTRIES[c])cc=c;}
+ if(!cc)return {error:'КОД СТРАНЫ НЕ РАСПОЗНАН. Введи номер с международным кодом.'};
+ const national=digits.slice(cc.length);if(national.length<4)return {error:'СЛИШКОМ КОРОТКАЯ НАЦИОНАЛЬНАЯ ЧАСТЬ.'};
+ const p={raw,e164:'+'+digits,digits,callingCode:cc,country:PHONE_COUNTRIES[cc],national,extension};
+ if(cc==='7'){
+  const zone=national.slice(0,3);
+  p.ruZone=zone;
+  p.numberType=national.startsWith('9')?'Мобильный / географически не привязанный диапазон':(['3','4','8'].includes(national[0])?'Фиксированный / географический диапазон':'Не определён по префиксу');
+  p.area=p.numberType.startsWith('Фиксированный')?(RU_FIXED_AREAS[zone]||'Регион требует проверки по реестру'):null;
+  p.regionHint=p.numberType.startsWith('Мобильный')?'Город абонента по мобильному номеру не определяется. Регион выделения диапазона уточняется по реестру.':p.area;
+ } else {p.numberType='Требуется проверка национального плана нумерации';}
+ return p;
 }
-function phoneSearchLinks(p){
- const exact='"'+p.e164+'"';
- const plain='"'+p.digits+'"';
- const spam='(спам OR мошенники OR мошенник OR развод OR обзвон OR нежелательный звонок OR spam OR scam OR fraud OR robocall)';
- const urls=[
-  ['Google · точный номер', 'https://www.google.com/search?q='+encodeURIComponent(exact)],
-  ['Яндекс · точный номер','https://yandex.ru/search/?text='+encodeURIComponent(exact)],
-  ['Bing · точный номер','https://www.bing.com/search?q='+encodeURIComponent(exact)],
-  ['DuckDuckGo · точный номер','https://duckduckgo.com/?q='+encodeURIComponent(exact)],
-  ['Google · жалобы и мошенничество','https://www.google.com/search?q='+encodeURIComponent('('+exact+' OR '+plain+') '+spam)],
-  ['Яндекс · жалобы и мошенничество','https://yandex.ru/search/?text='+encodeURIComponent('('+exact+' OR '+plain+') '+spam)],
-  ['Google · публичные страницы организаций','https://www.google.com/search?q='+encodeURIComponent('('+exact+' OR '+plain+') (контакты OR телефон OR contact)')],
-  ['Google · отзывы и «кто звонил»','https://www.google.com/search?q='+encodeURIComponent('('+exact+' OR '+plain+') (отзывы OR форум OR review OR "кто звонил")')]
- ];
- return urls;
+function addPhoneLink(parent,label,url){
+ const a=document.createElement('a');a.className='secondary';a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='↗ '+label;a.style.display='inline-flex';a.style.alignItems='center';a.style.textDecoration='none';a.style.margin='4px';parent.append(a);
+}
+function addPhoneFact(parent,label,value,sub=''){
+ const card=document.createElement('div');card.className='panel';card.style.minWidth='220px';card.style.flex='1 1 220px';card.style.margin='5px';
+ const h=document.createElement('div');h.className='eyebrow';h.textContent=label;
+ const v=document.createElement('div');v.className='heading';v.style.fontSize='18px';v.style.margin='8px 0';v.textContent=value;
+ card.append(h,v);if(sub){const d=document.createElement('p');d.className='hint';d.textContent=sub;card.append(d);}parent.append(card);
 }
 function runPhoneIntel(){
- const raw=$('phoneInput').value;
- const out=$('phoneResult'),sources=$('phoneSources');
- sources.replaceChildren();
- const p=normalizePhoneInput(raw);
- if(p.error){out.textContent=p.error;return;}
- const links=phoneSearchLinks(p);
- links.forEach(([label,url])=>{
-  const a=document.createElement('a');
-  a.className='secondary';a.href=url;a.target='_blank';a.rel='noopener noreferrer';
-  a.textContent='↗ '+label;a.style.display='inline-flex';a.style.alignItems='center';a.style.textDecoration='none';
-  sources.append(a);
- });
- out.textContent=
-  'СТАТУС: ФОРМАТ ОБРАБОТАН\n'+
-  'НОМЕР ДЛЯ ПОИСКА: '+p.e164+'\n'+
-  'КОД СТРАНЫ: +'+p.callingCode+' · '+p.country+'\n'+
-  'НАЦИОНАЛЬНАЯ ЧАСТЬ: '+p.national+'\n'+
-  'ТИП НОМЕРА / ОПЕРАТОР: не определяется этим модулем'+
-  (p.extension?'\nДОБАВОЧНЫЙ НОМЕР: '+p.extension:'')+
-  '\n\nГОТОВО: '+links.length+' ссылок на публичный поиск. Открой нужную — поиск выполняется самим сайтом.\n\nВАЖНО: наличие номера в результатах не подтверждает личность звонящего. Номер может быть подменён; отсутствие результатов не доказывает безопасность. Модуль не ищет частных лиц, адреса, скрытые аккаунты или утёкшие базы.';
+ const p=normalizePhoneInput($('phoneInput').value),out=$('phoneResult'),facts=$('phoneFacts'),sources=$('phoneSources');
+ out.replaceChildren();facts.replaceChildren();sources.replaceChildren();
+ if(p.error){const e=document.createElement('div');e.className='schedule-status';e.textContent=p.error;out.append(e);facts.textContent='Анализ не выполнен.';return;}
+ const ok=document.createElement('div');ok.className='schedule-status';ok.textContent='АНАЛИЗ ЗАВЕРШЁН · '+p.e164;out.append(ok);
+ addPhoneFact(facts,'COUNTRY / КОД','+'+p.callingCode+' · '+p.country,'Определено по международному коду страны.');
+ addPhoneFact(facts,'NUMBER TYPE',p.numberType,'Категория по структуре национального номера; не подтверждает активность номера.');
+ addPhoneFact(facts,'REGION / ГОРОД',p.regionHint||'Не определяется автоматически','Для мобильных номеров региональный код не показывает текущее местонахождение абонента.');
+ addPhoneFact(facts,'NATIONAL NUMBER',p.national,p.extension?'Добавочный номер: '+p.extension:'Формат E.164: '+p.e164);
+ if(p.callingCode==='7'){
+  const q=encodeURIComponent(p.e164),plain=encodeURIComponent(p.digits);
+  const group=document.createElement('div');group.style.flexBasis='100%';group.style.marginTop='12px';
+  const title=document.createElement('div');title.className='eyebrow';title.textContent='RUSSIAN NUMBERING PLAN · ALLOCATION CHECK';group.append(title);
+  addPhoneLink(group,'Реестр нумерации Минцифры','https://opendata.digital.gov.ru/registry/numbers/');
+  addPhoneLink(group,'Проверка перенесённого номера ЗНИИС','https://zniis.ru/bdpn/check');
+  addPhoneLink(group,'Сверить диапазон / оператора / регион','https://telecom-digest.org/en/proverka/phone-number-lookup/');
+  addPhoneLink(group,'Альтернативная сверка по диапазонам','https://fogio.org/tools/phone-lookup/');
+  addPhoneLink(group,'Поиск номера в реестре и документах','https://www.google.com/search?q='+q+'+оператор+регион');
+  facts.append(group);
+ }
+ const exact='"'+p.e164+'"',spam='(спам OR мошенники OR мошенник OR развод OR обзвон OR нежелательный звонок OR spam OR scam OR fraud OR robocall)';
+ const groups=[
+  ['SEARCH ENGINES',[
+   ['Google · точный номер','https://www.google.com/search?q='+encodeURIComponent(exact)],
+   ['Яндекс · точный номер','https://yandex.ru/search/?text='+encodeURIComponent(exact)],
+   ['Bing · точный номер','https://www.bing.com/search?q='+encodeURIComponent(exact)],
+   ['DuckDuckGo · точный номер','https://duckduckgo.com/?q='+encodeURIComponent(exact)],
+   ['Brave Search · точный номер','https://search.brave.com/search?q='+encodeURIComponent(exact)]
+  ]],
+  ['SPAM / FRAUD REPUTATION',[
+   ['Google · жалобы и мошенничество','https://www.google.com/search?q='+encodeURIComponent(exact+' '+spam)],
+   ['Яндекс · жалобы и мошенничество','https://yandex.ru/search/?text='+encodeURIComponent(exact+' '+spam)],
+   ['Tellows · отзывы о номере','https://www.google.com/search?q='+encodeURIComponent('site:tellows.com '+p.digits)],
+   ['«Кто звонил» · публичные отзывы','https://www.google.com/search?q='+encodeURIComponent('"'+p.digits+'" кто звонил OR отзывы OR жалоба')],
+   ['Форумы и обсуждения','https://www.google.com/search?q='+encodeURIComponent(exact+' форум OR обсуждение OR отзывы')]
+  ]],
+  ['PUBLIC BUSINESS REFERENCES',[
+   ['Публичные сайты и организации','https://www.google.com/search?q='+encodeURIComponent(exact+' (контакты OR телефон OR contact)')],
+   ['Публичные объявления и каталоги','https://yandex.ru/search/?text='+encodeURIComponent(exact+' организация OR компания OR контакты')],
+   ['Публичные документы и PDF','https://www.google.com/search?q='+encodeURIComponent(exact+' filetype:pdf')]
+  ]],
+  ['NUMBERING / TECHNICAL REFERENCES',[
+   ['ITU · международный план E.164','https://www.itu.int/rec/T-REC-E.164/en'],
+   ['Google libphonenumber · ограничения метаданных','https://github.com/google/libphonenumber/blob/master/FAQ.md']
+  ]]
+ ];
+ groups.forEach(([name,items])=>{const wrap=document.createElement('div');wrap.style.flexBasis='100%';wrap.style.margin='8px 0';const h=document.createElement('div');h.className='eyebrow';h.textContent=name;wrap.append(h);items.forEach(([label,url])=>addPhoneLink(wrap,label,url));sources.append(wrap);});
+ const note=document.createElement('p');note.className='hint';note.style.flexBasis='100%';note.textContent='Поисковые запросы открываются во внешних сайтах. Это не автоматический сбор результатов: проверяй найденные страницы и дату публикации. Не используй пользовательские подписи как доказательство личности.';sources.append(note);
 }
 $('phoneAnalyze').onclick=runPhoneIntel;
 $('phoneInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();runPhoneIntel();}});
-$('phoneInput').addEventListener('input',()=>{$('phoneResult').textContent='НОВЫЙ ВВОД · НАЖМИ «АНАЛИЗИРОВАТЬ НОМЕР»';$('phoneSources').replaceChildren();});
+$('phoneInput').addEventListener('input',()=>{$('phoneResult').textContent='НОВЫЙ ВВОД · НАЖМИ «СОБРАТЬ ДОСЬЕ НОМЕРА»';$('phoneFacts').textContent='Результаты анализа появятся здесь.';$('phoneSources').replaceChildren();});
 
 const ready=init();setInterval(()=>{if($('app').style.display==='block')updateOpsPanel()},1000);
 </script></body></html>
